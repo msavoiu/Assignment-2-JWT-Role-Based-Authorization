@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BookRepository extends MongoRepository<Book, String> {
-
     // find by title
     Optional<Book> findByTitle(String s);
 
@@ -26,5 +25,7 @@ public interface BookRepository extends MongoRepository<Book, String> {
     @Query("{'price' :  {$gt: ?0, $lt :  ?1}}")
     List<Book> getBooksByPriceRange(BigDecimal lower, BigDecimal upper);
 
+    boolean existsById(Long id);
 
+    void deleteById(Long id);
 }
